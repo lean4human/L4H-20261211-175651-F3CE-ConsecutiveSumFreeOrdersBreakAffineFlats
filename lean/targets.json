@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-175651-F3CE-ConsecutiveSumFreeOrdersBreakAffineFlats",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n$ and $k$ be integers with $3<k\\le n$, and let $F\\colon\\mathbb{F}_{2^n}\\to\\mathbb{F}_{2^n}$ be a polynomial map. If $F$ is both $k$th-order and $(k-1)$st-order sum-free, must $F$ be $k$-breaking? In other words, for every $k$-dimensional affine subspace $A$ over $\\mathbb{F}_2$, must the image set $F(A)$ fail to be an affine subspace over $\\mathbb{F}_2$ of any dimension?",
+          "title": "Does sum-freedom at consecutive orders force breaking of affine flats?",
+          "value": "The question asks whether nonzero sums over flats at two consecutive dimensions force the image of each flat of the larger dimension to lose its affine structure."
+        },
+        "zh": {
+          "statement": "任取满足 $3<k\\le n$ 的整数 $n,k$，以及多项式映射 $F\\colon\\mathbb{F}_{2^n}\\to\\mathbb{F}_{2^n}$。如果 $F$ 同时具有 $k$ 阶与 $(k-1)$ 阶无零和性，那么 $F$ 是否必为 $k$ 维破坏的？也就是说，对每个 $\\mathbb{F}_2$ 上的 $k$ 维仿射子空间 $A$，其像集 $F(A)$ 是否都无法成为 $\\mathbb{F}_2$ 上任意维数的仿射子空间？",
+          "title": "连续两阶的无零和性是否保证仿射平坦被破坏？",
+          "value": "该问题考察连续两个维数上的逐平坦非零和，是否足以使较高维数的每个平坦的像集失去仿射结构。"
+        }
+      },
+      "source": {
+        "authors": [
+          "René Rodríguez-Aldama",
+          "Ajla Šehović",
+          "Enes Pasalic",
+          "Sadmir Kudin"
+        ],
+        "locator": "Open Problem Two, at the end of Section Three, Subsection Two, on page fourteen. See the first definition in Section Three, Subsection One, on page seven for breaking and the definition at the start of Subsection Two on page twelve for sum-freedom. Section Five restates the problem on page twenty-six.",
+        "path": "README.md",
+        "prior_credit": "René Rodríguez-Aldama, Ajla Šehović, Enes Pasalic, and Sadmir Kudin posed the question. Their paper attributes higher-order sum-freedom to Claude Carlet.",
+        "revision": "55552c0010f623ce2a7fd44b0f2c2c0d26976d86",
+        "sha256": "46dfc80a35086ff9c4aae65bf1c41a92c15514c26879f31700fdd7a69576eeea"
+      },
+      "state": "preparing",
+      "target_digest": "f573f0ff471daec9c30fec47b4bb986dbe126d09373b3ba6d0b1cea507d2a74d"
+    }
+  }
 }

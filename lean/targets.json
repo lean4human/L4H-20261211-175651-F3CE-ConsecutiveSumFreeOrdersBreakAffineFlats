@@ -24,6 +24,30 @@
           "value": "该问题考察连续两个维数上的逐平坦非零和，是否足以使较高维数的每个平坦的像集失去仿射结构。"
         }
       },
+      "review": {
+        "boundary_cases": "The smaller tested dimension is at least three. The larger dimension can equal the ambient dimension, so the whole field is included as an input flat. The zero output subspace is included among the candidates for the affine image.",
+        "correspondence": {
+          "conclusion": "The full image of every input flat of the larger dimension fails to be a binary affine flat. The excluded output cosets range over all binary subspaces of the field.",
+          "correspondence": "The Lean target constructs a flat by an offset and a binary subspace, forms its input-point sum by filtering the finite universe, and applies the two sum-freedom hypotheses to the conclusion expressed by negated existence of an output coset.",
+          "definitions": "Section Two identifies the finite field with its vector space over the binary prime field. Definition Three dot One concerns the whole image set of each flat. Definition Three dot Two sums the map values over input points of each flat.",
+          "hypotheses": "The field has characteristic two and the indicated binary dimension. The larger order is at least four and at most that dimension. Both sum-freedom hypotheses separately cover all binary affine flats of their respective dimensions.",
+          "reviewer": "site-review-t0K1mj8Lrm9RYtU3Dxgbnv3ibQCVH4-Q8v1Rvy6_-hA",
+          "scope": "The frozen proposition is the affirmative implication asked for in Open Problem Two. Conjecture Three dot One has the separate almost perfect nonlinear hypothesis and a different dimension range. Proposition Three dot Six addresses its own almost perfect nonlinear case.",
+          "source_statement": "Open Problem Two on page fourteen of version two asks whether sum-freedom at an order strictly greater than three and at its preceding order implies breaking at the larger order. The conclusions on page twenty-six restate the same question."
+        },
+        "dependencies": "The target uses the canonical binary scalar action, subspaces and their finite dimensions, finite sums, and set images from Mathlib. The mathematical comparison uses the paper definitions and finite-field interpolation.",
+        "domains": "The ambient domain and codomain are the same finite field, viewed as a vector space over the two-element prime field. Finite-field interpolation realizes every such self-map as a polynomial function.",
+        "evidence": {
+          "audit_sha256": "46f556b9adb71ee3006edb80e657b1899631f31d66f5595250ea6855cf31770b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f6ee315f361fe4fa52ace1c9d3c67dc5d755503d14bc2d6ecb7c4accb7738688"
+        },
+        "nonvacuity": "For fields of the admitted size, subspaces and their cosets exist in both tested dimensions. The sum conditions impose actual restrictions on the quantified maps, as the zero map fails both. The question is an implication for each map satisfying both conditions.",
+        "preparer": "site-publication-55552c0010f623ce2a7fd44b0f2c2c0d26976d86",
+        "reviewer": "site-review-t0K1mj8Lrm9RYtU3Dxgbnv3ibQCVH4-Q8v1Rvy6_-hA",
+        "source_sha256": "46dfc80a35086ff9c4aae65bf1c41a92c15514c26879f31700fdd7a69576eeea",
+        "target_digest": "f573f0ff471daec9c30fec47b4bb986dbe126d09373b3ba6d0b1cea507d2a74d"
+      },
       "source": {
         "authors": [
           "René Rodríguez-Aldama",
@@ -37,7 +61,7 @@
         "revision": "55552c0010f623ce2a7fd44b0f2c2c0d26976d86",
         "sha256": "46dfc80a35086ff9c4aae65bf1c41a92c15514c26879f31700fdd7a69576eeea"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f573f0ff471daec9c30fec47b4bb986dbe126d09373b3ba6d0b1cea507d2a74d"
     }
   }

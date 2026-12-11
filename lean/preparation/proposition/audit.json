@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first possible larger order is four. At equality with the ambient dimension, the whole field gives the input flat of that dimension.",
+      "clause": "field-and-dimension-range",
+      "conclusion": "The quantified self-map under these bounds is the map whose two sum conditions imply breaking at the larger dimension.",
+      "definitions": "A characteristic two field of the indicated cardinality is a vector space of the stated ambient dimension over the two-element prime field. The canonical algebra supplies this scalar action.",
+      "dependencies": "The scalar structure and the finite field size give the corresponding binary dimension. Interpolation on a finite field represents every self-map by a polynomial function.",
+      "hypotheses": "The lower bound is strictly greater than three, and the upper bound is inclusive, as required by the range in the paper definition of sum-freedom.",
+      "nonvacuity": "The field with sixteen elements is an instance of the ambient type and meets the numerical bounds with larger order four. Its affine hyperplanes exist as well.",
+      "quantifiers": "The field and its binary dimension, the input dimension, and the self-map are all universally quantified. Each admissible choice is subject to the same implication.",
+      "scope_and_credit": "The self-map convention is stated in Section Two, the upper bound is in Definition Three dot Two, and the strict lower bound belongs to the four authors’ Open Problem Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict lower bound on the larger order makes the preceding order at least three, so natural subtraction gives the preceding positive integer.",
+      "clause": "consecutive-order-hypotheses",
+      "conclusion": "After the two premises, the proposition asserts breaking at the larger tested dimension. This preserves the forward implication in the original question.",
+      "definitions": "The local sum-freedom predicate takes a dimension as its argument. The two uses therefore test the same map and the same nonvanishing condition at consecutive orders.",
+      "dependencies": "The preceding order is computed by natural subtraction. Its interpretation uses the positive dimension bound and the shared local definition of sum-freedom.",
+      "hypotheses": "The first premise is sum-freedom at the larger order and the second premise is sum-freedom one order lower. The two successive implications express their joint use.",
+      "nonvacuity": "Both tests range over genuine flat families with the stated dimensions. For instance, a constant map has zero sum on an even-sized flat and therefore fails the required tests.",
+      "quantifiers": "For each admitted field, dimension and map, the proposition requires both sum-freedom properties. Each property independently quantifies over all flats of its order.",
+      "scope_and_credit": "The joint assumptions are those in Open Problem Two, posed by the four authors. Their Proposition Three dot Six uses an almost perfect nonlinear assumption in a separate result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An offset with zero direction space gives a singleton flat, and the full direction space gives the whole field. Both follow from the same membership condition.",
+      "clause": "binary-affine-flats",
+      "conclusion": "The same translation convention defines input flats for the breaking statement and every candidate affine output flat.",
+      "definitions": "Membership in the flat means that subtracting its offset lands in the binary subspace. This is exactly the translate of that subspace.",
+      "dependencies": "The Lean encoding uses subtraction on the field, the canonical binary algebra, and the ordinary finite dimension of a binary submodule.",
+      "hypotheses": "The canonical scalar action makes the ambient field a binary vector space. The input flat has the required dimension when its direction space has that dimension.",
+      "nonvacuity": "Each translated subspace contains its chosen offset. A binary vector space of the ambient dimension has subspaces of every admissible input dimension.",
+      "quantifiers": "Both the offset and the binary linear subspace are allowed to vary. Each required input dimension is imposed on the underlying subspace.",
+      "scope_and_credit": "The binary affine interpretation comes from the paper’s preliminaries and the flat definition in Section Two. Definition Three dot One applies it to breaking.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The whole field is tested when the order equals the ambient dimension. Coincident images still contribute one term for each of their input points.",
+      "clause": "pointwise-sums",
+      "conclusion": "These separate universally nonzero sums are the two conditions used to ask for breaking at the larger dimension.",
+      "definitions": "Filtering the finite universe by translate membership yields exactly the input points. Applying the map inside the sum preserves one term per input point, including repeated images.",
+      "dependencies": "The finite type supplies the enumeration of field elements, the classical predicate selects flat membership, and the sum uses the additive structure of the field.",
+      "hypotheses": "The local test requires the sum on each flat to be nonzero in the field. The two premises instantiate this test at the two required dimensions.",
+      "nonvacuity": "The dimension bound provides flats to which the test applies. On each such flat the zero map has zero sum and fails the hypothesis.",
+      "quantifiers": "For every field offset and binary direction space of the tested dimension, the sum ranges over all field elements in the corresponding affine flat.",
+      "scope_and_credit": "Definition Three dot Two gives this input-indexed sum and credits Claude Carlet. Section Three distinguishes it from the later sum over the image set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Output singletons and lower-dimensional translates are included among the excluded possibilities. The input flat can also be the whole field at the upper endpoint.",
+      "clause": "full-image-breaking",
+      "conclusion": "For every such input flat there is no output offset and subspace whose translate equals its full image. This is exactly breaking at the larger order.",
+      "definitions": "The set image consists of the values reached on the input flat. A candidate affine image is precisely a translate of a binary subspace.",
+      "dependencies": "The conclusion uses set image and exact equality with a coset over the binary prime field. Its translation uses the same affine-flat definition as the input.",
+      "hypotheses": "The input subspace must have the larger dimension. The arbitrary map is still under both preceding sum-freedom hypotheses.",
+      "nonvacuity": "Every permitted input dimension has affine flats. The output predicate is a genuine restriction, since the identity map takes such a flat onto itself and fails breaking.",
+      "quantifiers": "The conclusion quantifies over every input offset and binary subspace of the larger dimension. The negated output witness ranges over all offsets and binary subspaces.",
+      "scope_and_credit": "The conclusion applies Definition Three dot One on page seven to Open Problem Two on page fourteen. The conclusions on page twenty-six repeat this direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f6ee315f361fe4fa52ace1c9d3c67dc5d755503d14bc2d6ecb7c4accb7738688",
+  "repository": "lean4human/L4H-20261211-175651-F3CE-ConsecutiveSumFreeOrdersBreakAffineFlats",
+  "reviewer_operation": "site-review-t0K1mj8Lrm9RYtU3Dxgbnv3ibQCVH4-Q8v1Rvy6_-hA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean target cover all parts of Open Problem Two of the cited version. Section Two supplies the interpretation of a polynomial as a finite-field self-map and of a flat as a binary affine subspace. Definition Three dot Two supplies the valid order range and the universal input-point nonzero sum. The question supplies the strict lower bound, both consecutive orders as hypotheses, and the affirmative direction for breaking at the larger order. Definition Three dot One identifies breaking with exclusion of every possible affine image for each input flat. Page twenty-six restates the same implication. All of these obligations are present without an almost perfect nonlinear, bijectivity, or output-dimension restriction.",
+  "source_digest": "46dfc80a35086ff9c4aae65bf1c41a92c15514c26879f31700fdd7a69576eeea",
+  "target_id": "proposition"
+}

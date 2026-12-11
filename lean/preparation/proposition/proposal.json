@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ and $k$ be integers with $3<k\\le n$, and let $F\\colon\\mathbb{F}_{2^n}\\to\\mathbb{F}_{2^n}$ be a polynomial map.",
+      "id": "field-and-dimension-range",
+      "lean_fragment": "  ∀ (K : Type) [Field K] [Fintype K] [CharP K 2],\n    let : Algebra (ZMod 2) K := ZMod.algebra K 2\n    ∀ n : ℕ, Fintype.card K = 2 ^ n →\n    ∀ k : ℕ, 3 < k → k ≤ n →\n    ∀ F : K → K,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $F$ is both $k$th-order and $(k-1)$st-order sum-free, must $F$ be $k$-breaking?",
+      "id": "consecutive-order-hypotheses",
+      "lean_fragment": "sumFree k → sumFree (k - 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$k$-dimensional affine subspace $A$ over $\\mathbb{F}_2$",
+      "id": "binary-affine-flats",
+      "lean_fragment": "      let affineFlat (a : K) (V : Submodule (ZMod 2) K) : Set K :=\n        {x | x - a ∈ V}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $d\\in\\{k-1,k\\}$, being $d$th-order sum-free means that $\\sum_{x\\in A}F(x)\\ne 0$ for every $d$-dimensional affine subspace $A$ of $\\mathbb{F}_{2^n}$ over $\\mathbb{F}_2$. Each input point contributes one summand, even when several points have the same image.",
+      "id": "pointwise-sums",
+      "lean_fragment": "      let sumFree (d : ℕ) : Prop :=\n        ∀ (a : K) (V : Submodule (ZMod 2) K), Module.finrank (ZMod 2) V = d →\n          let : DecidablePred (fun x : K => x - a ∈ V) := Classical.decPred _\n          (Finset.univ.filter (fun x : K => x - a ∈ V)).sum F ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In other words, for every $k$-dimensional affine subspace $A$ over $\\mathbb{F}_2$, must the image set $F(A)$ fail to be an affine subspace over $\\mathbb{F}_2$ of any dimension?",
+      "id": "full-image-breaking",
+      "lean_fragment": "      ∀ (a : K) (V : Submodule (ZMod 2) K), Module.finrank (ZMod 2) V = k →\n        ¬ ∃ (b : K) (W : Submodule (ZMod 2) K),\n          Set.image F (affineFlat a V) = affineFlat b W",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-55552c0010f623ce2a7fd44b0f2c2c0d26976d86",
+  "reading": {
+    "en": {
+      "contribution": "The proposed implication would turn two families of nonzero input-point sums into breaking of every affine flat at the larger dimension. It asks for this implication for every self-map of a finite field of characteristic two in the stated dimension range.",
+      "credit": "René Rodríguez-Aldama, Ajla Šehović, Enes Pasalic, and Sadmir Kudin posed Open Problem Two in their preprint On Different Notions Related to APN Mappings. The paper credits Claude Carlet with higher-order sum-freedom.",
+      "motivation": "Higher-order sum-freedom extends a nonvanishing property from two-dimensional binary affine flats to larger flats. The paper asks whether sums at two consecutive dimensions together control the affine structure of whole image sets.",
+      "statement": "Let $n$ and $k$ be integers with $3<k\\le n$, and let $F\\colon\\mathbb{F}_{2^n}\\to\\mathbb{F}_{2^n}$ be a polynomial map. If $F$ is both $k$th-order and $(k-1)$st-order sum-free, must $F$ be $k$-breaking? In other words, for every $k$-dimensional affine subspace $A$ over $\\mathbb{F}_2$, must the image set $F(A)$ fail to be an affine subspace over $\\mathbb{F}_2$ of any dimension?",
+      "title": "Does sum-freedom at consecutive orders force breaking of affine flats?"
+    },
+    "zh": {
+      "contribution": "题目询问较高阶数和紧邻较低阶数的逐平坦非零和，能否保证较高维数的每个平坦都被破坏。命题适用于所给维数范围内特征为二的有限域上的所有自映射。",
+      "credit": "René Rodríguez-Aldama、Ajla Šehović、Enes Pasalic 与 Sadmir Kudin 在预印本《On Different Notions Related to APN Mappings》中提出开放问题二。论文将高阶无零和性的定义归功于 Claude Carlet。",
+      "motivation": "高阶无零和性把二维二元仿射平坦上的非零和条件推广到更高维。论文考察相邻两个维数上的条件合在一起，能否约束完整像集的仿射结构。",
+      "statement": "任取满足 $3<k\\le n$ 的整数 $n,k$，以及多项式映射 $F\\colon\\mathbb{F}_{2^n}\\to\\mathbb{F}_{2^n}$。如果 $F$ 同时具有 $k$ 阶与 $(k-1)$ 阶无零和性，那么 $F$ 是否必为 $k$ 维破坏的？也就是说，对每个 $\\mathbb{F}_2$ 上的 $k$ 维仿射子空间 $A$，其像集 $F(A)$ 是否都无法成为 $\\mathbb{F}_2$ 上任意维数的仿射子空间？",
+      "title": "连续两阶的无零和性是否保证仿射平坦被破坏？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-175651-F3CE-ConsecutiveSumFreeOrdersBreakAffineFlats",
+  "review_scope": {
+    "boundary_cases": "The smaller tested dimension is at least three. The larger dimension can equal the ambient dimension, so the whole field is included as an input flat. The zero output subspace is included among the candidates for the affine image.",
+    "correspondence": {
+      "conclusion": "The full image of every input flat of the larger dimension fails to be a binary affine flat. The excluded output cosets range over all binary subspaces of the field.",
+      "correspondence": "The Lean target constructs a flat by an offset and a binary subspace, forms its input-point sum by filtering the finite universe, and applies the two sum-freedom hypotheses to the conclusion expressed by negated existence of an output coset.",
+      "definitions": "Section Two identifies the finite field with its vector space over the binary prime field. Definition Three dot One concerns the whole image set of each flat. Definition Three dot Two sums the map values over input points of each flat.",
+      "hypotheses": "The field has characteristic two and the indicated binary dimension. The larger order is at least four and at most that dimension. Both sum-freedom hypotheses separately cover all binary affine flats of their respective dimensions.",
+      "reviewer": "site-review-t0K1mj8Lrm9RYtU3Dxgbnv3ibQCVH4-Q8v1Rvy6_-hA",
+      "scope": "The frozen proposition is the affirmative implication asked for in Open Problem Two. Conjecture Three dot One has the separate almost perfect nonlinear hypothesis and a different dimension range. Proposition Three dot Six addresses its own almost perfect nonlinear case.",
+      "source_statement": "Open Problem Two on page fourteen of version two asks whether sum-freedom at an order strictly greater than three and at its preceding order implies breaking at the larger order. The conclusions on page twenty-six restate the same question."
+    },
+    "dependencies": "The target uses the canonical binary scalar action, subspaces and their finite dimensions, finite sums, and set images from Mathlib. The mathematical comparison uses the paper definitions and finite-field interpolation.",
+    "domains": "The ambient domain and codomain are the same finite field, viewed as a vector space over the two-element prime field. Finite-field interpolation realizes every such self-map as a polynomial function.",
+    "nonvacuity": "For fields of the admitted size, subspaces and their cosets exist in both tested dimensions. The sum conditions impose actual restrictions on the quantified maps, as the zero map fails both. The question is an implication for each map satisfying both conditions.",
+    "preparer": "site-publication-55552c0010f623ce2a7fd44b0f2c2c0d26976d86",
+    "reviewer": "site-review-t0K1mj8Lrm9RYtU3Dxgbnv3ibQCVH4-Q8v1Rvy6_-hA",
+    "source_sha256": "46dfc80a35086ff9c4aae65bf1c41a92c15514c26879f31700fdd7a69576eeea",
+    "target_digest": "f573f0ff471daec9c30fec47b4bb986dbe126d09373b3ba6d0b1cea507d2a74d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "René Rodríguez-Aldama",
+      "Ajla Šehović",
+      "Enes Pasalic",
+      "Sadmir Kudin"
+    ],
+    "locator": "Open Problem Two, at the end of Section Three, Subsection Two, on page fourteen. See the first definition in Section Three, Subsection One, on page seven for breaking and the definition at the start of Subsection Two on page twelve for sum-freedom. Section Five restates the problem on page twenty-six.",
+    "path": "README.md",
+    "prior_credit": "René Rodríguez-Aldama, Ajla Šehović, Enes Pasalic, and Sadmir Kudin posed the question. Their paper attributes higher-order sum-freedom to Claude Carlet.",
+    "revision": "55552c0010f623ce2a7fd44b0f2c2c0d26976d86",
+    "sha256": "46dfc80a35086ff9c4aae65bf1c41a92c15514c26879f31700fdd7a69576eeea"
+  },
+  "source_digest": "46dfc80a35086ff9c4aae65bf1c41a92c15514c26879f31700fdd7a69576eeea",
+  "sources": {
+    "README.md": {
+      "sha256": "46dfc80a35086ff9c4aae65bf1c41a92c15514c26879f31700fdd7a69576eeea"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (K : Type) [Field K] [Fintype K] [CharP K 2],\n    let : Algebra (ZMod 2) K := ZMod.algebra K 2\n    ∀ n : ℕ, Fintype.card K = 2 ^ n →\n    ∀ k : ℕ, 3 < k → k ≤ n →\n    ∀ F : K → K,\n      let affineFlat (a : K) (V : Submodule (ZMod 2) K) : Set K :=\n        {x | x - a ∈ V}\n      let sumFree (d : ℕ) : Prop :=\n        ∀ (a : K) (V : Submodule (ZMod 2) K), Module.finrank (ZMod 2) V = d →\n          let : DecidablePred (fun x : K => x - a ∈ V) := Classical.decPred _\n          (Finset.univ.filter (fun x : K => x - a ∈ V)).sum F ≠ 0\n      sumFree k → sumFree (k - 1) →\n      ∀ (a : K) (V : Submodule (ZMod 2) K), Module.finrank (ZMod 2) V = k →\n        ¬ ∃ (b : K) (W : Submodule (ZMod 2) K),\n          Set.image F (affineFlat a V) = affineFlat b W\n",
+    "state": "preparing",
+    "target_digest": "f573f0ff471daec9c30fec47b4bb986dbe126d09373b3ba6d0b1cea507d2a74d"
+  },
+  "target_id": "proposition"
+}
